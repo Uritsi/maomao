@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#8c5b38" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>喵喵出来啦 · 宠物店救援游戏</title>
+    <script type="module" crossorigin src="./assets/index-DbRChoTA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BwCcRvDS.css">
+  </head>
+  <body>
+    <main class="desktop-shell">
+      <div class="side-note" aria-hidden="true">
+        <div class="side-stamp">温暖的宠物店小游戏</div>
+        <h1>喵喵<br />出来啦</h1>
+        <p>找到团团，<br />带它回家！</p>
+        <div class="side-rule"></div>
+        <span>2D 寻猫合成 × 3D 小猫奖励</span>
+      </div>
+
+      <div id="app" class="phone" aria-label="喵喵出来啦游戏">
+        <div class="topbar">
+          <div class="brand-mark" aria-hidden="true"><span class="brand-ears"></span><span class="brand-face">• ᴗ •</span></div>
+          <div class="brand-copy"><strong>喵喵出来啦</strong><small>宠物店救援游戏</small></div>
+          <button id="sound-button" class="icon-button sound-button" aria-label="关闭音乐和音效" title="音乐和音效" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19.5 6a9 9 0 0 1 0 12"/></svg>
+          </button>
+        </div>
+
+        <section id="play-screen" class="screen play-screen">
+          <div class="level-bar">
+            <div class="level-label"><span id="level-theme" class="eyebrow">认识玩法</span><strong id="level-name">第 1 关</strong></div>
+            <div class="progress-wrap"><span id="progress-text">团团在货架上</span></div>
+            <div class="level-pet" id="level-pet" aria-hidden="true"></div>
+          </div>
+
+          <div class="rule-banner"><span class="rule-sparkle" aria-hidden="true">✦</span><span id="rule-text">凑齐 3 件同类用品，包含团团就获救</span><span class="rule-sparkle" aria-hidden="true">✦</span></div>
+
+          <div class="board-wrap">
+            <div id="board" class="board">
+              <div class="shop-awning" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="shop-sign">喵喵宠物用品店 <span>✧</span></div>
+              <div class="shelf shelf-a"></div><div class="shelf shelf-b"></div><div class="shelf shelf-c"></div><div class="shelf shelf-d"></div>
+              <div id="tile-layer" class="tile-layer"></div>
+              <div id="board-cat" class="board-cat" aria-hidden="true"><img id="board-cat-image" src="./art/tuan-idle.png" alt="" /></div>
+              <div class="board-floor" aria-hidden="true"></div>
+            </div>
+            <div class="board-caption"><span class="caption-paw" aria-hidden="true">✿</span><span id="board-caption">看准团团所在的方块，凑齐同类吧！</span></div>
+          </div>
+
+          <div class="mission-card" aria-label="救援方法">
+            <span class="mission-icon" aria-hidden="true">🐾</span>
+            <span class="mission-copy"><strong id="mission-title">团团会换位置</strong><small id="mission-hint">没选中它？下一组合成后看它跳去哪儿</small></span>
+            <span id="match-count" class="match-count">0 组合成</span>
+          </div>
+
+          <div class="tray-panel">
+            <div class="tray-head"><span>收集槽</span><span id="tray-hint">凑齐 3 件相同用品救团团</span></div>
+            <div id="tray" class="tray" aria-label="收集槽"></div>
+            <div class="action-row">
+              <button id="undo-button" class="action-button" type="button"><span class="action-glyph undo-glyph">↶</span><span>撤回</span><em id="undo-count">1</em></button>
+              <button id="shuffle-button" class="action-button" type="button"><span class="action-glyph shuffle-glyph">⇄</span><span>重排</span><em id="shuffle-count">2</em></button>
+              <button id="restart-button" class="action-button quiet" type="button"><span class="action-glyph restart-glyph">↻</span><span>重玩</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="reward-screen" class="screen reward-screen hidden" aria-live="polite">
+          <div class="reward-top"><span id="reward-eyebrow" class="eyebrow">第 1 关完成</span><h2 id="reward-title">救出成功！</h2><p id="reward-subtitle">团团开心得跳了起来</p></div>
+          <div class="reward-stage" id="reward-stage"><canvas id="reward-canvas" aria-label="可旋转的三维宠物"></canvas><div class="stage-tip">按住拖动，转转看</div></div>
+          <div class="reward-card"><span id="reward-avatar" class="reward-avatar"></span><div><strong id="reward-pet-name">团团</strong><small>团团平安啦 · 可拖动旋转</small></div><span class="reward-check">★</span></div>
+          <button id="next-button" class="primary-button next-button" type="button">进入第 2 关 <span>→</span></button>
+        </section>
+
+        <section id="reward-preview" class="reward-preview hidden" aria-label="团团获救奖励画面">
+          <div class="reward-preview-title"><small id="reward-preview-eyebrow">第 1 关完成</small><h2 id="reward-preview-title">救出成功！</h2></div>
+          <div class="reward-preview-stage">
+            <div class="reward-podium" aria-hidden="true"><span>✦</span></div>
+            <img id="reward-animated-cat" class="reward-animated-cat" src="./art/tuan-wave.png" alt="团团开心地挥爪" />
+            <span class="reward-sparkle sparkle-one" aria-hidden="true">✦</span><span class="reward-sparkle sparkle-two" aria-hidden="true">✦</span>
+          </div>
+          <button id="reward-preview-3d" class="preview-3d-button" type="button">旋转 3D 团团 ↻</button>
+          <div class="reward-preview-card"><span class="reward-paw">✦</span><span><small id="reward-preview-card-label">团团平安啦</small><strong>团团</strong></span></div>
+          <button id="reward-preview-next" class="preview-next-button" type="button">进入第 2 关 →</button>
+        </section>
+
+        <div id="intro-overlay" class="overlay">
+          <div class="intro-card">
+            <div class="intro-art" aria-hidden="true"></div>
+            <div class="intro-pet" id="intro-pet"></div>
+            <span class="eyebrow">一间有点乱的宠物店</span>
+            <h2>找到团团，<br /><em>带它回家！</em></h2>
+            <p>凑齐 3 件同类用品，只要其中一块有团团，<br />就能救出它！</p>
+            <button id="start-button" class="primary-button" type="button">开始救援 <span>→</span></button>
+            <small>共 5 关 · 团团会跳到新方块 · 音乐可关闭</small>
+          </div>
+        </div>
+
+        <div id="fail-overlay" class="overlay hidden" aria-live="assertive">
+          <div class="fail-card"><div class="fail-icon">!</div><h2>收集槽满啦</h2><p>先凑齐同类用品，才能腾出位置。<br />再试一次，团团还在等你。</p><button id="retry-button" class="primary-button" type="button">重新救援 <span>↻</span></button></div>
+        </div>
+
+        <div id="toast" class="toast" role="status"></div>
+      </div>
+
+      <div class="side-foot" aria-hidden="true">找到团团 · 凑齐三件 · 救它出来</div>
+    </main>
+  </body>
+</html>
